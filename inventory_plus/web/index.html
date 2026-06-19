@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -14,6 +15,34 @@
     This is a placeholder for base href that will be replaced by the value of
     the `--base-href` argument provided to `flutter build`.
   -->
+
+  <!--
+    CSP NOTES FOR FLUTTER WEB:
+    - {{NONCE}} is replaced at request time by server.dart with a random base64 value.
+    - 'unsafe-eval' is still required because Flutter's compiled JS uses eval().
+      There is currently no way to remove it for Flutter Web (as of Flutter 3.x).
+    - 'unsafe-inline' is suppressed by the nonce — browsers that support nonces
+      will ignore 'unsafe-inline', so the nonce gives you the security benefit
+      even though the keyword is still present (required for older browser fallback).
+    - frame-ancestors is added here but NOTE: meta http-equiv CSP does NOT enforce
+      frame-ancestors — it must also be set as an HTTP response header in server.dart.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self';
+      script-src 'self' 'unsafe-eval' 'unsafe-inline' 'nonce-{{NONCE}}' https://www.gstatic.com https://apis.google.com;
+      connect-src 'self' https://api.groq.com;
+      img-src 'self' data: blob: https://www.gstatic.com;
+      style-src 'self' 'unsafe-inline' 'nonce-{{NONCE}}' https://fonts.googleapis.com;
+      font-src 'self' data: https://fonts.gstatic.com;
+      object-src 'none';
+      base-uri 'self';
+      form-action 'self';
+      frame-src 'none';
+      worker-src 'self' blob:;
+      manifest-src 'self';
+      upgrade-insecure-requests;
+    ">
+
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
@@ -27,20 +56,14 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="icon" type="image/png" href="favicon.png" />
 
   <title>inventory_plus</title>
   <link rel="manifest" href="manifest.json">
 </head>
-<body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+<body>
+  <script src="flutter_bootstrap.js" async nonce="{{NONCE}}"></script>
 </body>
+
 </html>

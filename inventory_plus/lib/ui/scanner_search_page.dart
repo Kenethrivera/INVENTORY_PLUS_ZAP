@@ -233,7 +233,7 @@ class _ScannerSearchPageState extends State<ScannerSearchPage> {
       child: Column(
         children: [
           const Text(
-            "Scan Barcode or QR",
+            "Scan QR",
             style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold, shadows: [Shadow(blurRadius: 10)]),
           ),
           const SizedBox(height: 4),

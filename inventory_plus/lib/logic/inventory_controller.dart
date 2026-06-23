@@ -38,6 +38,12 @@ class InventoryController {
     return sha256.convert(bytes).toString();
   }
 
+  // Helper method to hash the password using SHA-256
+  String _hashPassword(String password) {
+    final bytes = utf8.encode(password);
+    return sha256.convert(bytes).toString();
+  }
+
   Future<void> loadAppData(String userLocationId) async {
     activeLocationId = userLocationId;
 
@@ -509,7 +515,11 @@ class InventoryController {
     if (locId == null) return false;
     try {
       final hashedPassword = _hashPassword(password);
+<<<<<<< ADET
 
+=======
+      
+>>>>>>> main
       await supabase.from('profiles').insert({
         'name': name,
         'username': username,
@@ -565,11 +575,16 @@ class InventoryController {
       }
 
       // Update to new password
+<<<<<<< ADET
       await supabase
           .from('profiles')
           .update({'password': hashedNewPassword})
           .eq('id', currentUserId!);
       return null;
+=======
+      await supabase.from('profiles').update({'password': hashedNewPassword}).eq('id', currentUserId!);
+      return null; // Returns null upon success
+>>>>>>> main
     } catch (e) {
       print("Error changing password: $e");
       return "An error occurred while changing the password.";
